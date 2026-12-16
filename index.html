@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lemon 的馬拉松訓練紀錄</title>
+    <title>Lemon 的馬拉松指揮艙</title>
     <style>
         :root {
             --bg: #121212; --panel: #1e1e1e; --text: #e0e0e0;
@@ -71,11 +71,10 @@
 
         .tag-data { background: #222; padding: 8px 12px; border-radius: 8px; border: 1px solid #333; line-height: 1.8; }
         .data-label { color: var(--sub); font-size: 0.85rem; margin-right: 5px; display: inline-block; width: 45px; }
+        .tag-shoe { background: #222; padding: 3px 8px; border-radius: 4px; font-size: 0.8rem; display: inline-block; margin-top: 6px; border: 1px solid #333; }
 
         @media (max-width: 768px) {
             body { padding: 10px; }
-            .header-container { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 15px; }
-            .header-container h1 { font-size: 1.4rem !important; }
             .nav { gap: 8px; margin-bottom: 15px; }
             .nav .btn { flex: 1 1 calc(50% - 4px); text-align: center; padding: 12px 8px; font-size: 0.9rem; }
             .card { padding: 15px; }
@@ -99,12 +98,12 @@
 
     <div id="loading-screen">
         <div class="spinner"></div>
-        <div style="color: var(--accent); font-weight: bold;">正在連線至 Lemon 跑步記錄...</div>
+        <div style="color: var(--accent); font-weight: bold;">正在連線至 Lemon 指揮艙資料庫...</div>
     </div>
 
     <div id="main-content" style="display: none;">
-        <h1 style="margin-bottom: 5px; color: var(--accent);">🏃‍♂️ Lemon 的訓練紀錄</h1>
-        <p style="color: var(--sub); margin-top: 0; margin-bottom: 20px;">目標：2026/11/08 田中初馬 Sub 330 | 2027/01/10 渣打馬 Sub 310</p>
+        <h1 style="margin-bottom: 5px; color: var(--accent);">🏃‍♂️ Lemon 的馬拉松指揮艙</h1>
+        <p style="color: var(--sub); margin-top: 0; margin-bottom: 20px;">目標：2026/11/08 田中初馬 Sub 300 | 2027/01/10 渣打馬 Sub 310</p>
 
         <div class="nav" id="main-nav">
             <button id="btn-plans" class="btn active" onclick="switchTab('plans')">🔄 雙軌對照與紀錄</button>
@@ -204,18 +203,8 @@
             logs: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRJAGuKrOQuxjDzHvyy9upf0636fKJIy7X3JFGzMquA9x7y6URIaGCv0wqhGObgp364nY9YCuuX6udn/pub?gid=0&single=true&output=csv",
             plans: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRJAGuKrOQuxjDzHvyy9upf0636fKJIy7X3JFGzMquA9x7y6URIaGCv0wqhGObgp364nY9YCuuX6udn/pub?gid=184866247&single=true&output=csv",
             races: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRJAGuKrOQuxjDzHvyy9upf0636fKJIy7X3JFGzMquA9x7y6URIaGCv0wqhGObgp364nY9YCuuX6udn/pub?gid=1066810723&single=true&output=csv",
-            gallery: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRJAGuKrOQuxjDzHvyy9upf0636fKJIy7X3JFGzMquA9x7y6URIaGCv0wqhGObgp364nY9YCuuX6udn/pub?gid=1164891801&single=true&output=csv"
-        };
-
-        const STRATEGY = {
-            "2026-06": "基礎建構期：擴建有氧大油箱，把月跑量穩穩推上 200km。固定執行右臀訓練，強化防傷剛性。",
-            "2026-07": "耐熱築牆期：提升高溫下的有氧抗壓能力，專注於心率控制與水分補給。",
-            "2026-08": "強度切換期：訓練身體清運乳酸的能力（T 跑），開始接觸半馬 1h30m 的 4'15\" 配速體感。",
-            "2026-09": "速度高峰期：持續強化速耐力，操場間歇與節奏跑雙管齊下。",
-            "2026-10": "賽前減量與測驗：準備月底華航半馬，將體能推向第一波巔峰。",
-            "2026-11": "賽事收割期：消除疲勞，迎接田中初馬大考！後半月以恢復為主。",
-            "2026-12": "海外跑旅與保溫：享受富士山馬拉松，維持基礎體能準備隔年渣打。",
-            "2027-01": "終極破 PB 月：將所有火力集中在渣打馬拉松，目標 Sub 310，劍指台北馬免抽門票！"
+            gallery: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRJAGuKrOQuxjDzHvyy9upf0636fKJIy7X3JFGzMquA9x7y6URIaGCv0wqhGObgp364nY9YCuuX6udn/pub?gid=1164891801&single=true&output=csv",
+            strategy: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRJAGuKrOQuxjDzHvyy9upf0636fKJIy7X3JFGzMquA9x7y6URIaGCv0wqhGObgp364nY9YCuuX6udn/pub?gid=522416998&single=true&output=csv"
         };
 
         let rawPlanData = [], rawLogData = [];
@@ -223,7 +212,11 @@
         let years = [], currentYear = "";
         let monthsInYear = [], currentMonth = "";
         let weeksInMonth = [], currentWeek = "";
-        
+
+        // 動態讀取的「訓練大綱」資料庫
+        let strategyMap = {};
+        let strategyYearsMonths = {}; // { "2027": Set(["1月", "2月", ...]) }
+
         let raceData = [], raceKeys = {}, raceYears = [], currentRaceYear = "";
 
         function switchTab(tabId) {
@@ -249,8 +242,17 @@
             return url;
         }
 
-        function findDateValue(row) {
-            return row["日期"] || row["Date"] || row["date"] || row["年份"];
+        function normalizeYear(val) {
+            if (!val) return "";
+            let match = String(val).match(/\d{4}/);
+            return match ? match[0] : "";
+        }
+
+        function normalizeMonth(val) {
+            if (!val) return { display: "", raw: "" };
+            let num = parseInt(String(val).replace(/[^\d]/g, ''), 10);
+            if (isNaN(num) || num < 1 || num > 12) return { display: "", raw: "" };
+            return { display: num + "月", raw: String(num).padStart(2, '0') };
         }
 
         function formatDateString(val) {
@@ -273,26 +275,25 @@
 
         function extractMileage(row) {
             for (let key in row) {
-                if (key.includes("距離") || key.includes("里程") || key.toLowerCase().includes("km")) {
-                    let val = parseFloat(row[key]);
+                if ((key.includes("距離") || key.includes("里程") || key.toLowerCase().includes("km")) &&
+                    !key.includes("熱身") && !key.includes("緩和") && !key.includes("緩身")) {
+                    let val = parseFloat(String(row[key]).replace(/[^\d.]/g, ''));
                     if (!isNaN(val)) return val;
                 }
             }
             return 0;
         }
         
-        // 解析配速字串 (MM:SS 或 MM'SS") 轉為秒數
         function parsePaceToSeconds(paceStr) {
             if(!paceStr) return 0;
             let clean = String(paceStr).replace(/['"]/g, ':').trim();
             let parts = clean.split(':');
             if(parts.length >= 2) {
-                return parseInt(parts[0]) * 60 + parseInt(parts[1]);
+                return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
             }
             return 0;
         }
 
-        // 格式化秒數為配速字串 (M'SS")
         function formatSecondsToPace(seconds) {
             if(!seconds || isNaN(seconds) || seconds === 0) return "-";
             let s = Math.round(seconds);
@@ -305,11 +306,13 @@
             fetchCSV(URLS.logs),
             fetchCSV(URLS.plans),
             fetchCSV(URLS.races),
-            fetchCSV(URLS.gallery)
-        ]).then(([logsRes, plansRes, racesRes, galleryRes]) => {
+            fetchCSV(URLS.gallery),
+            fetchCSV(URLS.strategy)
+        ]).then(([logsRes, plansRes, racesRes, galleryRes, strategyRes]) => {
             rawLogData = logsRes.data || [];
             rawPlanData = plansRes.data || [];
             
+            processStrategy(strategyRes.data || []);
             processData();
             
             if(racesRes.data) processRaces(racesRes.data);
@@ -337,29 +340,52 @@
             });
         }
 
+        // 解析「訓練大綱」分頁
+        function processStrategy(data) {
+            strategyMap = {};
+            strategyYearsMonths = {};
+            if (!data || data.length === 0) return;
+
+            let h = Object.keys(data[0]);
+            let kYear = h.find(k => k.includes('年')) || h[0];
+            let kMonth = h.find(k => k.includes('月')) || h[1];
+            let kText = h.find(k => k.includes('戰略') || k.includes('大綱') || k.includes('內容')) || h[2];
+
+            data.forEach(row => {
+                let y = normalizeYear(row[kYear]);
+                let mObj = normalizeMonth(row[kMonth]);
+                let text = row[kText] ? String(row[kText]).trim() : "";
+
+                if (y && mObj.raw && text) {
+                    strategyMap[`${y}-${mObj.raw}`] = text;
+                    if (!strategyYearsMonths[y]) strategyYearsMonths[y] = new Set();
+                    strategyYearsMonths[y].add(mObj.display);
+                }
+            });
+        }
+
         function processData() {
             combinedData = [];
-            let yearSet = new Set();
+            let yearSet = new Set(Object.keys(strategyYearsMonths));
             const logDict = {};
             let warmupColName = null;
             
             if(rawLogData.length > 0) {
                 const sampleLogKeys = Object.keys(rawLogData[0]);
-                warmupColName = sampleLogKeys.find(k => k.includes('熱身') || k.includes('緩和') || k.includes('額外') || k.includes('熱/緩'));
+                warmupColName = sampleLogKeys.find(k => k.includes('熱身') || k.includes('緩和') || k.includes('緩身') || k.includes('額外') || k.includes('熱/緩'));
             }
 
             rawLogData.forEach(row => {
-                let y = row["年份"] || (row["日期"] ? formatDateString(row["日期"]).substring(0,4) : "");
-                let m = row["月份"] || row["月"] || "";
-                let w = row["週期週數"] || row["週次"] || row["Week"] || "";
-                let d = row["星期"] || row["Day"] || "";
+                let y = normalizeYear(row["年份"]) || (row["日期"] ? normalizeYear(formatDateString(row["日期"])) : "2026");
+                let mObj = normalizeMonth(row["月份"] || row["月"]);
+                let w = String(row["週期週數"] || row["週次"] || row["Week"] || "").trim();
+                let d = String(row["星期"] || row["Day"] || "").trim();
                 
-                if (y && m && w && d) {
-                    if (!m.includes("月")) m = m + "月";
-                    let key = `${y}_${m}_${w}_${d}`;
+                if (y && mObj.display && w && d) {
+                    let key = `${y}_${mObj.display}_${w}_${d}`;
                     row._warmupDistance = 0;
                     if(warmupColName && row[warmupColName]) {
-                        let val = parseFloat(row[warmupColName]);
+                        let val = parseFloat(String(row[warmupColName]).replace(/[^\d.]/g, ''));
                         if(!isNaN(val)) row._warmupDistance = val;
                     }
                     if(!logDict[key]) logDict[key] = [];
@@ -368,17 +394,16 @@
             });
 
             rawPlanData.forEach(pRow => {
-                let y = pRow["年份"] || (pRow["日期"] ? formatDateString(pRow["日期"]).substring(0,4) : "2026"); 
-                let m = pRow["月份"] || pRow["月"] || "";
-                let w = pRow["週期週數"] || pRow["週次"] || pRow["Week"] || "";
-                let d = pRow["星期"] || pRow["Day"] || "";
+                let y = normalizeYear(pRow["年份"]) || (pRow["日期"] ? normalizeYear(formatDateString(pRow["日期"])) : "2026"); 
+                let mObj = normalizeMonth(pRow["月份"] || pRow["月"]);
+                let w = String(pRow["週期週數"] || pRow["週次"] || pRow["Week"] || "").trim();
+                let d = String(pRow["星期"] || pRow["Day"] || "").trim();
                 
-                if (!m || !w || !d) return;
+                if (!mObj.display || !w || !d) return;
 
-                if (!m.includes("月")) m = m + "月";
                 yearSet.add(y);
 
-                let key = `${y}_${m}_${w}_${d}`;
+                let key = `${y}_${mObj.display}_${w}_${d}`;
                 let plannedMileage = extractMileage(pRow);
                 
                 let actualLogs = logDict[key] || [];
@@ -397,9 +422,9 @@
                 }
 
                 combinedData.push({
-                    year: y, month: m, rawMonth: m.replace("月", "").padStart(2, '0'), week: w, day: d, plan: pRow, logs: actualLogs,
+                    year: y, month: mObj.display, rawMonth: mObj.raw, week: w, day: d, plan: pRow, logs: actualLogs,
                     plannedDist: plannedMileage, actualDist: actualMileage,
-                    warmupDist: warmupMileage, status: status
+                    warmupDist: warmupMileage, totalDist: actualMileage + warmupMileage, status: status
                 });
             });
 
@@ -437,10 +462,13 @@
         function updateYearView(targetMonth = null) {
             let mSet = new Set();
             combinedData.filter(d => d.year === currentYear).forEach(d => mSet.add(d.month));
-            monthsInYear = Array.from(mSet).sort((a, b) => parseInt(a) - parseInt(b));
+            if (strategyYearsMonths[currentYear]) {
+                strategyYearsMonths[currentYear].forEach(m => mSet.add(m));
+            }
+            monthsInYear = Array.from(mSet).sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
             
             if (monthsInYear.length > 0) {
-                currentMonth = (targetMonth && monthsInYear.includes(targetMonth)) ? targetMonth : monthsInYear[monthsInYear.length - 1];
+                currentMonth = (targetMonth && monthsInYear.includes(targetMonth)) ? targetMonth : monthsInYear[0];
                 renderMonthNav();
                 updateMonthView();
             } else {
@@ -449,6 +477,7 @@
                 document.getElementById('table-header').innerHTML = '';
                 document.getElementById('plan-body').innerHTML = '<tr><td colspan="4" style="text-align:center; padding:30px; color:var(--sub);">該年度無訓練資料</td></tr>';
                 document.getElementById('month-summary-box').style.display = 'none';
+                document.getElementById('strategy-box').style.display = 'none';
             }
         }
 
@@ -467,19 +496,19 @@
         function updateMonthView() {
             const monthData = combinedData.filter(d => d.year === currentYear && d.month === currentMonth);
             const sBox = document.getElementById('strategy-box');
-            let rawM = monthData.length > 0 ? monthData[0].rawMonth : "01";
-            let strategyKey = currentYear + "-" + rawM;
+            let rawM = normalizeMonth(currentMonth).raw;
+            let strategyKey = `${currentYear}-${rawM}`;
             
-            if (STRATEGY[strategyKey]) {
-                document.getElementById('strategy-text').innerText = STRATEGY[strategyKey];
+            let finalStrategyText = strategyMap[strategyKey];
+            if (finalStrategyText) {
+                document.getElementById('strategy-text').innerHTML = formatCellText(finalStrategyText);
                 sBox.style.display = 'block';
             } else {
                 sBox.style.display = 'none';
             }
 
-            let totalMain = 0, totalWarmup = 0;
-            monthData.forEach(d => { totalMain += d.actualDist; totalWarmup += d.warmupDist; });
-            const totalMileage = totalMain + totalWarmup;
+            let totalMileage = 0;
+            monthData.forEach(d => { totalMileage += d.totalDist; });
 
             if (totalMileage > 0) {
                 document.getElementById('month-summary-box').style.display = 'flex';
@@ -499,7 +528,7 @@
             } else {
                 document.getElementById('week-nav').innerHTML = '';
                 document.getElementById('table-header').innerHTML = '';
-                document.getElementById('plan-body').innerHTML = '<tr><td colspan="4" style="text-align:center; padding:30px; color:var(--sub);">該月尚無訓練資料</td></tr>';
+                document.getElementById('plan-body').innerHTML = '<tr><td colspan="4" style="text-align:center; padding:30px; color:var(--sub);">該月尚無排定每日課表</td></tr>';
             }
         }
 
@@ -521,7 +550,6 @@
             tbody.innerHTML = '';
             const weekData = combinedData.filter(d => d.year === currentYear && d.month === currentMonth && d.week === currentWeek);
             
-            // 🚨 移除了「熱緩(k)」欄位
             thead.innerHTML = `
                 <th style="width: 10%;">星期</th>
                 <th style="width: 30%;">預計課表</th>
@@ -546,18 +574,17 @@
                 let actDataStr = '<span style="color:#444;">尚未執行</span>';
                 
                 if (d.logs.length > 0) {
-                    let totalDist = 0;
                     let paceSum = 0;
                     let hrSum = 0;
                     let cadenceSum = 0;
-                    let logCountForAverages = 0;
+                    let paceWeight = 0, hrWeight = 0, cadenceWeight = 0;
                     let usedShoes = new Set();
                     
                     d.logs.forEach(actualLog => {
                         let logMainDist = extractMileage(actualLog);
                         let logWarmupDist = actualLog._warmupDistance || 0;
                         let logTotalDist = logMainDist + logWarmupDist;
-                        totalDist += logTotalDist;
+                        let weight = logTotalDist > 0 ? logTotalDist : 1;
                         
                         let pSec = 0;
                         for(let k in actualLog) {
@@ -570,35 +597,19 @@
                         let cadence = 0;
                         for(let k in actualLog) { if(k.includes("步頻")) { cadence = parseFloat(actualLog[k]); break; } }
                         
-                        if (logTotalDist > 0 && (pSec > 0 || hr > 0 || cadence > 0)) {
-                            paceSum += pSec * logTotalDist;
-                            hrSum += hr * logTotalDist;
-                            cadenceSum += cadence * logTotalDist;
-                            logCountForAverages += logTotalDist;
-                        }
+                        if (pSec > 0) { paceSum += pSec * weight; paceWeight += weight; }
+                        if (!isNaN(hr) && hr > 0) { hrSum += hr * weight; hrWeight += weight; }
+                        if (!isNaN(cadence) && cadence > 0) { cadenceSum += cadence * weight; cadenceWeight += weight; }
 
                         let shoe = formatCellText(actualLog["實戰跑鞋"] || actualLog["戰靴"] || "");
                         if(shoe && shoe !== "-") usedShoes.add(shoe);
                     });
 
-                    let avgPaceStr = "-";
-                    let avgHRStr = "-";
-                    let avgCadenceStr = "-";
-
-                    if (logCountForAverages > 0) {
-                        let avgPaceSec = paceSum / logCountForAverages;
-                        avgPaceStr = formatSecondsToPace(avgPaceSec);
-                        
-                        let avgHR = Math.round(hrSum / logCountForAverages);
-                        if(avgHR > 0) avgHRStr = avgHR;
-                        
-                        let avgCadence = Math.round(cadenceSum / logCountForAverages);
-                        if(avgCadence > 0) avgCadenceStr = avgCadence;
-                    }
-
+                    let avgPaceStr = paceWeight > 0 ? formatSecondsToPace(paceSum / paceWeight) : "-";
+                    let avgHRStr = hrWeight > 0 ? Math.round(hrSum / hrWeight) : "-";
+                    let avgCadenceStr = cadenceWeight > 0 ? Math.round(cadenceSum / cadenceWeight) : "-";
                     let shoeStr = usedShoes.size > 0 ? Array.from(usedShoes).join(' / ') : '-';
                     
-                    // 🚨 將里程合併，只顯示總里程
                     actDataStr = `
                         <div class="tag-data">
                             <span class="data-label">配速:</span><span style="color:var(--accent); font-family:monospace; margin-right: 15px;">${avgPaceStr}</span>
@@ -608,17 +619,14 @@
                             <span class="data-label">戰靴:</span><span style="color:#CCC;">${shoeStr}</span>
                         </div>
                     `;
-                    
-                    d.actualDist = totalDist; // 為了下方的顯示，更新物件內的總里程
                 }
 
                 let shoeName = d.plan["建議配對跑鞋代碼"] || d.plan["鞋"] || "-";
 
-                // 🚨 隱藏了下方的點擊細項，並且拿掉了熱緩欄位，將實際總里程獨立顯示
                 tr.innerHTML = `
                     <td class="td-date"><span class="status-dot ${dotClass}"></span>${d.day}</td>
-                    <td><div style="margin-bottom: 8px;">${planName}</div><div style="color:var(--sub); font-size:0.85rem;">💡 ${formatCellText(d.plan["專項戰術備忘錄"] || d.plan["備忘"])}</div><div class="tag-shoe">👟 ${formatCellText(shoeName)}</div></td>
-                    <td><span style="${d.actualDist > 0 ? 'color:#FFD700; font-weight:bold; font-size: 1.1rem;' : 'color:#555;'}">${d.actualDist > 0 ? d.actualDist.toFixed(1) : "-"}</span></td>
+                    <td><div style="margin-bottom: 8px;">${formatCellText(planName)}</div><div style="color:var(--sub); font-size:0.85rem;">💡 ${formatCellText(d.plan["專項戰術備忘錄"] || d.plan["備忘"])}</div><div class="tag-shoe">👟 ${formatCellText(shoeName)}</div></td>
+                    <td><span style="${d.totalDist > 0 ? 'color:#FFD700; font-weight:bold; font-size: 1.1rem;' : 'color:#555;'}">${d.totalDist > 0 ? d.totalDist.toFixed(1) : "-"}</span></td>
                     <td>${actDataStr}</td>
                 `;
                 tbody.appendChild(tr);
