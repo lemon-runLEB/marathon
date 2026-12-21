@@ -336,9 +336,8 @@
             fetchCSV(URLS.logs),
             fetchCSV(URLS.plans),
             fetchCSV(URLS.races),
-            fetchCSV(URLS.gallery),
             fetchCSV(URLS.strategy)
-        ]).then(([logsRes, plansRes, racesRes, galleryRes, strategyRes]) => {
+        ]).then(([logsRes, plansRes, racesRes, strategyRes]) => {
             rawLogData = logsRes.data || [];
             rawPlanData = plansRes.data || [];
             
@@ -346,12 +345,11 @@
             processData();
             
             if(racesRes.data) processRaces(racesRes.data);
-            if(galleryRes.data) processGallery(galleryRes.data);
 
             document.getElementById('loading-screen').style.display = 'none';
         }).catch(err => {
             console.error("資料載入失敗", err);
-            document.getElementById('loading-screen').innerHTML = `<div style="color:var(--tier-a); font-weight:bold;">連線失敗，請確認 Google Sheets 連結是否正確。</div>`;
+            document.getElementById('loading-screen').style.display='none';
         });
 
         function fetchCSV(url) {
