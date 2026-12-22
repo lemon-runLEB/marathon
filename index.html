@@ -99,7 +99,7 @@
 
         #shoe-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; }
         .shoe-item { background:#1a1a1a; border:1px solid #2c2c2c; border-radius:14px; padding:18px; }
-        .shoe-item .brand { color:var(--sub); font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; }
+        .shoe-item{position:relative;} .shoe-item .brand{color:var(--sub);font-size:.8rem;letter-spacing:.08em;} .shoe-item .logo{position:absolute;top:14px;right:16px;font-weight:800;font-size:.85rem;color:#fff;opacity:.85;} .brand-group{grid-column:1/-1;margin:18px 0 2px;font-size:1.05rem;}
         .shoe-item .name { font-size:1.15rem; font-weight:700; margin:4px 0 2px; }
         .shoe-item .use { color:var(--sub); font-size:.85rem; margin-bottom:14px; }
         .shoe-item .km { font-size:2rem; font-weight:800; color:#fff; line-height:1; }
@@ -736,13 +736,25 @@
         }
 
         function renderShoes(data) {
-            const active = data.filter(r => (r['狀態']||'').trim() !== '退役').sort((a,b)=>parseFloat(b['累積km'])-parseFloat(a['累積km']));
-            const retired = data.filter(r => (r['狀態']||'').trim() === '退役');
-            let html = active.map(r => { const km=parseFloat(r['累積km'])||0; const pct=Math.min(km/700*100,100);
-                const parts=formatCellText(r['鞋名']).split(' '); const brand=parts[0]; const name=parts.slice(1).join(' ')||brand;
-                return `<div class="shoe-item"><div class="brand">${brand}</div><div class="name">${name}</div><div class="use">${formatCellText(r['用途'])}</div><div class="km">${km.toFixed(1)} <small>km</small></div><div class="bar"><div class="fill" style="width:${pct}%"></div></div><div class="pct">壽命 ${pct.toFixed(0)}% / 700 km</div></div>`; }).join('');
-            if (retired.length) html += `<div class="shoe-item" style="opacity:.6;"><div class="brand">Retired</div><div class="name">已退役</div><div class="use">${retired.map(r=>formatCellText(r['鞋名'])+' '+(parseFloat(r['累積km'])||0).toFixed(1)+' km').join('<br>')}</div></div>`;
-            document.getElementById('shoe-cards').innerHTML = html;
+            const brandOf = n => { const t=n.toLowerCase();
+                if(t.startsWith('adidas'))return'adidas'; if(t.startsWith('asics'))return'ASICS';
+                if(t.startsWith('puma'))return'PUMA'; if(t.startsWith('new balance'))return'New Balance';
+                if(t.startsWith('decathlon'))return'DECATHLON'; if(t.startsWith('ua '))return'UA';
+                if(t.includes('李寧'))return'李寧'; return n.split(' ')[0]; };
+            const logoOf = b => ({'adidas':'adidas','ASICS':'ASICS','PUMA':'PUMA','New Balance':'NB','DECATHLON':'KIPRUN','UA':'UA','李寧':'李寧'}[b]||b);
+            const active=data.filter(r=>(r['狀態']||'').trim()!=='退役');
+            const retired=data.filter(r=>(r['狀態']||'').trim()==='退役');
+            const groups={}; active.forEach(r=>{const b=brandOf(formatCellText(r['鞋名']));(groups[b]=groups[b]||[]).push(r);});
+            let html='';
+            Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length).forEach(b=>{
+                html+=`<h3 class="brand-group">${b}</h3>`;
+                html+=groups[b].sort((x,y)=>parseFloat(y['累積km'])-parseFloat(x['累積km'])).map(r=>{
+                    const km=parseFloat(r['累積km'])||0,pct=Math.min(km/700*100,100);
+                    const full=formatCellText(r['鞋名']); const name=full.replace(new RegExp('^'+b+'\\s*','i'),'').replace(/^李寧/,'')||full;
+                    return `<div class="shoe-item"><div class="logo">${logoOf(b)}</div><div class="brand">${b}</div><div class="name">${name}</div><div class="use">${formatCellText(r['用途'])}</div><div class="km">${km.toFixed(1)} <small>km</small></div><div class="bar"><div class="fill" style="width:${pct}%"></div></div><div class="pct">壽命 ${pct.toFixed(0)}% / 700 km</div></div>`;}).join('');
+            });
+            if(retired.length)html+=`<h3 class="brand-group">已退役</h3><div class="shoe-item" style="opacity:.6;"><div class="use">${retired.map(r=>formatCellText(r['鞋名'])+' '+(parseFloat(r['累積km'])||0).toFixed(1)+' km').join('<br>')}</div></div>`;
+            document.getElementById('shoe-cards').innerHTML=html;
         }
         function processGallery(data) {
             let container = document.getElementById('gallery-content');
