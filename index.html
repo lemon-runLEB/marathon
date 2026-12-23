@@ -107,6 +107,14 @@
         .shoe-item .bar { background:#2c2c2c; height:4px; border-radius:2px; margin-top:12px; }
         .shoe-item .fill { background:linear-gradient(90deg,#00E676,#00B0FF); height:4px; border-radius:2px; }
         .shoe-item .pct { color:var(--sub); font-size:.75rem; margin-top:6px; text-align:right; }
+        .brand-hero { background:linear-gradient(135deg,#1a3a5c,#e85d3d); color:#fff; border-radius:16px; padding:28px 20px; text-align:center; margin-bottom:14px; }
+        .brand-hero h2 { margin:0 0 6px; font-size:1.9rem; }
+        .brand-hero p { margin:4px 0; opacity:.92; }
+        .stat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:10px; }
+        .stat-card { background:#1a1a1a; border:1px solid #2c2c2c; border-radius:12px; padding:14px 8px; text-align:center; color:var(--sub); font-size:.85rem; }
+        .stat-card .big { font-size:1.35rem; font-weight:800; color:var(--accent); margin-bottom:2px; }
+        .brand-cta { display:block; background:var(--accent); color:#111; border-radius:12px; padding:14px; text-align:center; font-weight:700; text-decoration:none; margin-bottom:18px; }
+        @media (max-width:480px){ .stat-card .big{font-size:1.05rem;} }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
 </head>
@@ -120,16 +128,26 @@
     <div id="main-content">
         <h1 style="margin-bottom: 5px; color: var(--accent);">🏃‍♂️ Lemon 的馬拉松指揮艙</h1>
         <p style="color: var(--sub); margin-top: 0; margin-bottom: 20px;">業餘跑者・邁向 Sub300｜半馬 PB 1:33:33｜全馬 3:40:04｜富士山馬拉松 3:58:54（第一次海外馬）</p>
-        <div class="card" style="border-left: 4px solid var(--accent);">
-            <h2>👋 關於 Lemon Lee</h2>
-            <p>35–44 歲業餘跑者，有傷休跑兩週後，在富士山馬拉松以 Sub400 達標完賽。現在以日常訓練、跑鞋實測與賽事紀錄，朝 Sub300 前進。</p>
-            <p style="color: var(--sub);">近 30 天：IG Views 9,863｜Threads Views 20,496，觀眾以非追蹤者為主。歡迎跑鞋與運動品牌合作實測。</p>
-            <p>
-                <a href="https://www.instagram.com/lemonleez/" style="color: var(--accent);">Instagram @lemonleez</a>　
-                <a href="https://www.threads.com/@lemonleez" style="color: var(--accent);">Threads @lemonleez</a>　
-                <a href="https://www.instagram.com/lemonleez/" style="color: var(--accent);">合作邀約請私訊 IG</a>
-            </p>
+        <div class="brand-hero">
+            <h2>Lemon Lee</h2>
+            <p>台中業餘跑者・邁向 Sub300</p>
+            <p>富士山馬拉松 3:58:54（第一次海外馬）</p>
         </div>
+        <div class="stat-grid">
+            <div class="stat-card"><div class="big">1:33:33</div>半馬 PB</div>
+            <div class="stat-card"><div class="big">3:40:04</div>全馬 PB</div>
+            <div class="stat-card"><div class="big">300km+</div>Novablast 5 實測</div>
+        </div>
+        <div class="stat-grid">
+            <div class="stat-card"><div class="big">9,863</div>IG 30 天 Views</div>
+            <div class="stat-card"><div class="big">20,496</div>Threads Views</div>
+            <div class="stat-card"><div class="big">97.7%</div>非追蹤者觀看</div>
+        </div>
+        <a class="brand-cta" href="https://www.instagram.com/lemonleez/">鞋子實測／品牌合作歡迎私訊 @lemonleez</a>
+        <p style="color: var(--sub); margin-top:-8px;">35–44 歲業餘跑者，有傷休跑兩週後在富士山馬拉松 Sub400 達標。日常訓練、跑鞋實測與賽事紀錄，朝 Sub300 前進。　
+            <a href="https://www.instagram.com/lemonleez/" style="color: var(--accent);">Instagram</a>　
+            <a href="https://www.threads.com/@lemonleez" style="color: var(--accent);">Threads</a>
+        </p>
 
         <div class="nav" id="main-nav">
             <button id="btn-plans" class="btn active" onclick="switchTab('plans')">🔄 雙軌對照與紀錄</button>
