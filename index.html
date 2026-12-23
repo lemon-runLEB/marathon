@@ -11,82 +11,82 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏃</text></svg>">
     <style>
         :root {
-            --bg:#fff7e0; --panel:#ffffff; --text:#211806;
-            --sub:#7a6a4a; --accent:#d96c00; --accent-hover:#b85a00;
+            color-scheme:dark; --bg:#1a140d; --panel:#2a2115; --text:#f5ecd7;
+            --sub:#d0bc93; --accent:#ffb03a; --accent-hover:#ffc46b;
             --lemon:#f5b301; --orange:#ff7a1a; --ink:#161006;
-            --border:#f0dfae; --table-hover:#fff7e0;
-            --tier-a:#ff5a1f; --tier-b:#f5b301; --actual:#d96c00;
+            --border:#554322; --table-hover:#332818;
+            --tier-a:#ff5a1f; --tier-b:#f5b301; --actual:#ffb03a;
         }
         *{box-sizing:border-box}
-        body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(180deg,#fff3cf 0,#fffaf0 420px,#fffdf7 100%);color:var(--text);margin:0;padding:24px 20px 48px;line-height:1.65}
+        body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(180deg,#2b1f0f 0,#1e1710 420px,#171208 100%);color:var(--text);margin:0;padding:24px 20px 48px;line-height:1.65}
         #main-content{max-width:1080px;margin:0 auto}
-        .nav{display:flex;gap:10px;margin:22px 0;flex-wrap:wrap;background:#fff;border:1px solid var(--border);border-radius:999px;padding:8px;box-shadow:0 10px 30px rgba(217,108,0,.10)}
+        .nav{display:flex;gap:10px;margin:22px 0;flex-wrap:wrap;background:#241b10;border:1px solid var(--border);border-radius:999px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
         .btn{flex:1;background:transparent;color:var(--text);border:none;padding:13px 18px;border-radius:999px;cursor:pointer;transition:.25s;font-size:1rem;font-weight:700;white-space:nowrap}
-        .btn:hover{background:#fff3cf}
+        .btn:hover{background:#3a2c17}
         .btn.active{background:linear-gradient(90deg,var(--lemon),var(--orange));color:var(--ink);font-weight:900;box-shadow:0 8px 20px rgba(255,122,26,.35)}
         .panel{display:none}
         .panel.active{display:block;animation:fadeIn .4s}
-        .card{background:var(--panel);border:1px solid var(--border);border-radius:24px;padding:30px;margin-bottom:22px;box-shadow:0 14px 36px rgba(120,80,0,.08)}
-        h2{margin:0 0 18px;font-size:clamp(1.55rem,4.5vw,2.2rem);line-height:1.25;letter-spacing:.01em;color:var(--ink)}
+        .card{background:var(--panel);border:1px solid var(--border);border-radius:24px;padding:30px;margin-bottom:22px;box-shadow:0 14px 36px rgba(0,0,0,.08)}
+        h2{margin:0 0 18px;font-size:clamp(1.55rem,4.5vw,2.2rem);line-height:1.25;letter-spacing:.01em;color:var(--text)}
         h2::after{content:"";display:block;width:64px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--lemon),var(--orange));margin-top:12px}
         .sub-nav{display:flex;gap:8px;margin-bottom:15px;flex-wrap:wrap;border-radius:16px}
-        .sub-btn{background:#fff7e0;color:var(--text);border:1px solid var(--border);padding:9px 17px;border-radius:999px;cursor:pointer;font-size:.92rem;font-weight:600;transition:.2s}
-        .sub-btn:hover{background:#ffedb8}
-        .sub-btn.active{background:var(--ink);border-color:var(--ink);color:#ffd84d}
-        .strategy{background:#fff7e0;border-left:6px solid var(--lemon);padding:18px;border-radius:16px;margin-bottom:20px}
+        .sub-btn{background:#332818;color:var(--text);border:1px solid var(--border);padding:9px 17px;border-radius:999px;cursor:pointer;font-size:.92rem;font-weight:600;transition:.2s}
+        .sub-btn:hover{background:#45351c}
+        .sub-btn.active{background:var(--lemon);border-color:var(--lemon);color:var(--ink)}
+        .strategy{background:#2e2415;border-left:6px solid var(--lemon);padding:18px;border-radius:16px;margin-bottom:20px}
         .summary-box{background:linear-gradient(135deg,var(--lemon),var(--orange));color:var(--ink);border-radius:18px;padding:18px;text-align:center}
         .summary-label{display:block;font-size:.85rem;font-weight:700;color:rgba(22,16,6,.72);margin-bottom:5px}
         .summary-value{font-size:2rem;font-weight:900}
         .summary-unit{font-size:1rem;font-weight:700;color:rgba(22,16,6,.72)}
         table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
         th,td{padding:14px 10px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}
-        th{color:var(--accent);font-weight:800;background:#fff7e0;position:sticky;top:0}
+        th{color:var(--accent);font-weight:800;background:#2e2415;position:sticky;top:0}
         tr:hover{background-color:var(--table-hover)}
         .td-date{white-space:nowrap;font-family:monospace;font-weight:700}
         .status-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
         .s-green{background:#f5b301;box-shadow:0 0 6px rgba(245,179,1,.8)}
         .s-yellow{background:#ffd84d;box-shadow:0 0 6px rgba(255,216,77,.9)}
         .s-red{background:#ff5a1f;box-shadow:0 0 6px rgba(255,90,31,.7)}
-        .s-gray{background:#cbbd97}
-        .shoe-card{background:#fffaf0;border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}
+        .s-gray{background:#8a7a5c}
+        .shoe-card{background:#332818;border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px}
         .shoe-title{margin:0 0 10px;font-size:1.1rem;display:flex;align-items:center;gap:8px}
         .shoe-usage{font-size:.9rem;color:var(--sub);margin-bottom:10px}
         .shoe-list{list-style:none;padding:0;margin:0;display:flex;gap:10px;flex-wrap:wrap}
-        .shoe-list li{background:#fff3cf;padding:5px 12px;border-radius:999px;font-size:.85rem;border:1px solid var(--border)}
-        .shoe-tips{margin-top:10px;font-size:.85rem;color:var(--sub);background:#fff7e0;padding:10px;border-radius:10px}
+        .shoe-list li{background:#3a2c17;padding:5px 12px;border-radius:999px;font-size:.85rem;border:1px solid var(--border)}
+        .shoe-tips{margin-top:10px;font-size:.85rem;color:var(--sub);background:#2e2415;padding:10px;border-radius:10px}
         @keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
         .responsive-table-wrapper{overflow-x:auto}
         .filter-label{color:var(--sub);font-size:.85rem;margin-right:10px;align-self:center}
         .race-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:20px}
-        .race-card{background:#fff;border-radius:20px;padding:24px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;border:1px solid var(--border);box-shadow:0 10px 26px rgba(120,80,0,.07)}
+        .race-card{background:var(--panel);border-radius:20px;padding:24px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;border:1px solid var(--border);box-shadow:0 10px 26px rgba(0,0,0,.07)}
         .race-card:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(255,122,26,.18)}
         .tier-badge{position:absolute;top:0;right:0;padding:6px 15px;font-weight:900;font-size:.8rem;border-bottom-left-radius:14px}
         .photo-gallery{column-count:3;column-gap:20px;margin-top:25px}
-        .photo-item{break-inside:avoid;margin-bottom:20px;border-radius:18px;overflow:hidden;position:relative;background:#fff7e0;border:1px solid var(--border);box-shadow:0 10px 26px rgba(120,80,0,.12);transition:all .4s ease}
+        .photo-item{break-inside:avoid;margin-bottom:20px;border-radius:18px;overflow:hidden;position:relative;background:#2e2415;border:1px solid var(--border);box-shadow:0 10px 26px rgba(0,0,0,.35);transition:all .4s ease}
         .photo-item img{width:100%;display:block;object-fit:cover;transition:transform .6s ease,filter .4s ease}
         .photo-item:hover{transform:translateY(-8px);box-shadow:0 18px 36px rgba(255,122,26,.22);border-color:var(--lemon)}
         .photo-item:hover img{transform:scale(1.05)}
         .photo-caption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(22,16,6,.92),rgba(22,16,6,.55),transparent);color:#fff;font-size:.95rem;padding:35px 20px 20px;font-weight:600;pointer-events:none;opacity:0;transform:translateY(15px);transition:all .4s ease}
         .photo-item:hover .photo-caption{opacity:1;transform:translateY(0)}
         #loading-screen{position:fixed;top:0;left:0;width:100%;height:100%;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999}
-        .spinner{border:4px solid rgba(22,16,6,.12);border-left-color:var(--orange);border-radius:50%;width:42px;height:42px;animation:spin 1s linear infinite;margin-bottom:20px}
+        .spinner{border:4px solid rgba(245,236,215,.18);border-left-color:var(--orange);border-radius:50%;width:42px;height:42px;animation:spin 1s linear infinite;margin-bottom:20px}
         @keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
-        .tag-data{background:#fff7e0;padding:10px 14px;border-radius:12px;border:1px solid var(--border);line-height:1.85}
+        .tag-data{background:#2e2415;padding:10px 14px;border-radius:12px;border:1px solid var(--border);line-height:1.85}
         .data-label{color:var(--sub);font-size:.85rem;margin-right:5px;display:inline-block;width:45px;font-weight:700}
-        .tag-shoe{background:#fff3cf;padding:3px 10px;border-radius:999px;font-size:.8rem;display:inline-block;margin-top:6px;border:1px solid var(--border)}
+        .tag-shoe{background:#3a2c17;padding:3px 10px;border-radius:999px;font-size:.8rem;display:inline-block;margin-top:6px;border:1px solid var(--border)}
         #shoe-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-        .shoe-item{background:#fffaf0;border:1px solid var(--border);border-radius:20px;padding:22px;position:relative;box-shadow:0 10px 26px rgba(120,80,0,.06)}
+        .shoe-item{background:#332818;border:1px solid var(--border);border-radius:20px;padding:22px;position:relative;box-shadow:0 10px 26px rgba(0,0,0,.06)}
         .shoe-item .brand{color:var(--accent);font-size:.8rem;letter-spacing:.1em;font-weight:800}
         .shoe-item .logo{position:absolute;top:18px;right:20px;font-weight:900;font-size:.85rem;color:var(--orange);opacity:.9}
-        .brand-group{grid-column:1/-1;margin:22px 0 2px;font-size:1.35rem;font-weight:900;color:var(--ink)}
+        .brand-group{grid-column:1/-1;margin:22px 0 2px;font-size:1.35rem;font-weight:900;color:var(--text)}
         .shoe-item .name{font-size:1.2rem;font-weight:800;margin:5px 0 3px}
         .shoe-item .use{color:var(--sub);font-size:.88rem;margin-bottom:16px}
-        .shoe-item .km{font-size:2.3rem;font-weight:900;color:var(--ink);line-height:1}
+        .shoe-item .km{font-size:2.3rem;font-weight:900;color:var(--text);line-height:1}
         .shoe-item .km small{font-size:.9rem;color:var(--sub);font-weight:600}
-        .shoe-item .bar{background:#f0dfae;height:7px;border-radius:4px;margin-top:14px}
+        .shoe-item .bar{background:#554322;height:7px;border-radius:4px;margin-top:14px}
         .shoe-item .fill{background:linear-gradient(90deg,var(--lemon),var(--orange));height:7px;border-radius:4px}
         .shoe-item .pct{color:var(--sub);font-size:.78rem;margin-top:7px;text-align:right}
-        .lemon-hero{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(160deg,#f5b301,#ff7a1a);color:#161006;margin-bottom:16px;min-height:540px;display:flex;align-items:flex-end;box-shadow:0 20px 44px rgba(255,122,26,.28)}
+        .lemon-hero{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(160deg,#8a5a00,#b34a00);color:#161006;margin-bottom:16px;min-height:540px;display:flex;align-items:flex-end;box-shadow:0 20px 44px rgba(0,0,0,.45)}
         .lemon-hero img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%}
         .lemon-hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,179,1,.08) 30%,rgba(20,12,0,.78) 78%)}
         .lemon-hero .copy{position:relative;padding:32px 28px;color:#fff;width:100%}
@@ -95,25 +95,25 @@
         .lemon-hero p{font-size:1.08rem;margin:6px 0}
         .lemon-hero .goal{display:inline-block;background:#f5b301;color:#161006;font-weight:900;border-radius:999px;padding:7px 16px;margin-top:12px}
         .entry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
-        .entry{background:#fff;border:1px solid var(--border);border-radius:20px;padding:22px 12px;text-align:center;color:var(--ink);font-weight:900;font-size:1.08rem;cursor:pointer;box-shadow:0 10px 26px rgba(120,80,0,.07);transition:.2s}
-        .entry:hover{border-color:var(--lemon);transform:translateY(-3px);background:#fff7e0}
+        .entry{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:22px 12px;text-align:center;color:var(--text);font-weight:900;font-size:1.08rem;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.07);transition:.2s}
+        .entry:hover{border-color:var(--lemon);transform:translateY(-3px);background:#332818}
         .entry span{display:block;color:var(--accent);font-size:.88rem;font-weight:700;margin-top:6px}
-        .story{display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:center;background:#fff;border:1px solid var(--border);border-radius:24px;padding:20px;margin-bottom:16px;box-shadow:0 14px 36px rgba(120,80,0,.08)}
+        .story{display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:center;background:var(--panel);border:1px solid var(--border);border-radius:24px;padding:20px;margin-bottom:16px;box-shadow:0 14px 36px rgba(0,0,0,.08)}
         .story img{width:100%;height:270px;object-fit:cover;object-position:center 25%;border-radius:18px}
         .story h2{margin-bottom:10px}
         .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
-        .stat-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:18px 8px;text-align:center;color:var(--sub);font-size:.88rem;box-shadow:0 10px 26px rgba(120,80,0,.06)}
+        .stat-card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:18px 8px;text-align:center;color:var(--sub);font-size:.88rem;box-shadow:0 10px 26px rgba(0,0,0,.06)}
         .stat-card .big{font-size:1.5rem;font-weight:900;color:var(--accent);margin-bottom:3px}
         .brand-cta{display:block;background:linear-gradient(90deg,#f5b301,#ff7a1a);color:#161006;border-radius:18px;padding:17px;text-align:center;font-weight:900;text-decoration:none;margin-bottom:6px;box-shadow:0 14px 32px rgba(255,122,26,.32)}
         @media(min-width:769px){
             .lemon-hero{min-height:600px;align-items:center}
             .lemon-hero img.cover{left:auto;right:0;width:56%;object-position:center 12%}
-            .lemon-hero .shade{background:linear-gradient(90deg,#f5b301 0%,#f7a81c 42%,rgba(247,168,28,.55) 56%,rgba(247,168,28,0) 72%)}
-            .lemon-hero .copy{width:52%;padding:48px 20px 48px 48px;color:#161006}
-            .lemon-hero .kicker{color:#7a4d00}
+            .lemon-hero .shade{background:linear-gradient(90deg,#2e2110 0%,#3d2c12 42%,rgba(61,44,18,.55) 56%,rgba(61,44,18,0) 72%)}
+            .lemon-hero .copy{width:52%;padding:48px 20px 48px 48px;color:#fff8e6}
+            .lemon-hero .kicker{color:#ffd84d}
             .lemon-hero h1{font-size:4.4rem}
             .lemon-hero p{font-weight:700}
-            .lemon-hero .goal{background:#161006;color:#ffd84d}
+            .lemon-hero .goal{background:#f5b301;color:#161006}
         }
         @media(max-width:768px){
             body{padding:14px 12px 40px}
@@ -163,7 +163,7 @@
             <div>
                 <h2>第一次海外馬，帶傷完賽</h2>
                 <p>35–44 歲業餘跑者。首馬田中 3:40:04，半馬 PB 1:33:33；有傷休跑兩週後，在富士山馬拉松以 3:58:54 Sub400 達標。</p>
-                <p style="color:var(--sub)">現在以日常訓練、跑鞋實測與賽事紀錄，朝 Sub300 前進。　<a href="https://www.instagram.com/lemonleez/" style="color:#d96c00;font-weight:800">Instagram</a>　<a href="https://www.threads.com/@lemonleez" style="color:#d96c00;font-weight:800">Threads</a></p>
+                <p style="color:var(--sub)">現在以日常訓練、跑鞋實測與賽事紀錄，朝 Sub300 前進。　<a href="https://www.instagram.com/lemonleez/" style="color:#ffb03a;font-weight:800">Instagram</a>　<a href="https://www.threads.com/@lemonleez" style="color:#ffb03a;font-weight:800">Threads</a></p>
             </div>
         </section>
         <div class="stat-grid">
@@ -184,7 +184,7 @@
                 <h2>📅 預計課表 vs 真實訓練</h2>
                 
                 <div id="year-nav" class="sub-nav" style="margin-bottom: 10px;"></div>
-                <div id="month-nav" class="sub-nav" style="background: #fff7e0; padding: 8px;"></div>
+                <div id="month-nav" class="sub-nav" style="background: #2e2415; padding: 8px;"></div>
                 
                 <div style="display: flex; flex-wrap: wrap; gap: 15px; margin: 15px 0;">
                     <div id="strategy-box" class="strategy" style="flex: 1; margin: 0; display: none;">
@@ -210,7 +210,7 @@
             </div>
         </div>
 
-        <div id="shoes" class="panel"><div class="card"><h2>👟 跑鞋實測里程</h2><p style="color:var(--sub);">COROS 裝備紀錄。每雙鞋真實累積里程，持續實測中。</p><div id="shoe-cards"><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>adidas Adios 9</strong><span style="color:var(--accent);font-weight:bold;">369.28 km</span></div><div class="shoe-usage">速度／操場・壽命進度 53% / 700 km</div><div style="background:#f0dfae;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:52.8%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>adidas Boston 13 白</strong><span style="color:var(--accent);font-weight:bold;">347.78 km</span></div><div class="shoe-usage">長距離 LSD・壽命進度 50% / 700 km</div><div style="background:#f0dfae;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:49.7%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>ASICS Novablast 5 Tokyo</strong><span style="color:var(--accent);font-weight:bold;">292.68 km</span></div><div class="shoe-usage">日常／富士山完賽鞋・壽命進度 42% / 700 km</div><div style="background:#f0dfae;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:41.8%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>adidas Adios Pro 4</strong><span style="color:var(--accent);font-weight:bold;">261.76 km</span></div><div class="shoe-usage">競速・壽命進度 37% / 700 km</div><div style="background:#f0dfae;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:37.4%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>New Balance SC Trainer 3</strong><span style="color:var(--accent);font-weight:bold;">126.47 km</span></div><div class="shoe-usage">訓練・壽命進度 18% / 700 km</div><div style="background:#f0dfae;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:18.1%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>DECATHLON Kiprun Tempo</strong><span style="color:var(--accent);font-weight:bold;">121.58 km</span></div><div class="shoe-usage">長距離・壽命進度 17% / 700 km</div><div style="background:#f0dfae;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:17.4%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>PUMA Deviate Nitro Elite 4</strong><span style="color:var(--accent);font-weight:bold;">111.61 km</span></div><div class="shoe-usage">競速・壽命進度 16% / 700 km</div><div style="background:#f0dfae;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:15.9%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>PUMA Deviate Nitro Elite 3</strong><span style="color:var(--accent);font-weight:bold;">96.69 km</span></div><div class="shoe-usage">競速・壽命進度 14% / 700 km</div><div style="background:#f0dfae;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:13.8%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>李寧飛電 6 Elite</strong><span style="color:var(--accent);font-weight:bold;">63.84 km</span></div><div class="shoe-usage">速度・壽命進度 9% / 700 km</div><div style="background:#f0dfae;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:9.1%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>李寧赤兔 9 Ultra</strong><span style="color:var(--accent);font-weight:bold;">30.73 km</span></div><div class="shoe-usage">日常・壽命進度 4% / 700 km</div><div style="background:#f0dfae;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:4.4%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>adidas Adizero Evo SL 黑</strong><span style="color:var(--accent);font-weight:bold;">16.00 km</span></div><div class="shoe-usage">日常・壽命進度 2% / 700 km</div><div style="background:#f0dfae;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:2.3%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>UA Velociti Distance</strong><span style="color:var(--accent);font-weight:bold;">0.00 km</span></div><div class="shoe-usage">新鞋待開跑・壽命進度 0% / 700 km</div><div style="background:#f0dfae;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:0.0%;"></div></div></div><div class="shoe-card" style="opacity:.65;"><strong>已退役</strong><div class="shoe-usage">adidas Adizero Evo SL 白 404.54 km（2025/8–2026/9）・UA Velociti Distance 235.61 km（2026/7–11）</div></div></div></div></div>
+        <div id="shoes" class="panel"><div class="card"><h2>👟 跑鞋實測里程</h2><p style="color:var(--sub);">COROS 裝備紀錄。每雙鞋真實累積里程，持續實測中。</p><div id="shoe-cards"><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>adidas Adios 9</strong><span style="color:var(--accent);font-weight:bold;">369.28 km</span></div><div class="shoe-usage">速度／操場・壽命進度 53% / 700 km</div><div style="background:#554322;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:52.8%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>adidas Boston 13 白</strong><span style="color:var(--accent);font-weight:bold;">347.78 km</span></div><div class="shoe-usage">長距離 LSD・壽命進度 50% / 700 km</div><div style="background:#554322;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:49.7%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>ASICS Novablast 5 Tokyo</strong><span style="color:var(--accent);font-weight:bold;">292.68 km</span></div><div class="shoe-usage">日常／富士山完賽鞋・壽命進度 42% / 700 km</div><div style="background:#554322;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:41.8%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>adidas Adios Pro 4</strong><span style="color:var(--accent);font-weight:bold;">261.76 km</span></div><div class="shoe-usage">競速・壽命進度 37% / 700 km</div><div style="background:#554322;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:37.4%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>New Balance SC Trainer 3</strong><span style="color:var(--accent);font-weight:bold;">126.47 km</span></div><div class="shoe-usage">訓練・壽命進度 18% / 700 km</div><div style="background:#554322;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:18.1%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>DECATHLON Kiprun Tempo</strong><span style="color:var(--accent);font-weight:bold;">121.58 km</span></div><div class="shoe-usage">長距離・壽命進度 17% / 700 km</div><div style="background:#554322;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:17.4%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>PUMA Deviate Nitro Elite 4</strong><span style="color:var(--accent);font-weight:bold;">111.61 km</span></div><div class="shoe-usage">競速・壽命進度 16% / 700 km</div><div style="background:#554322;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:15.9%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>PUMA Deviate Nitro Elite 3</strong><span style="color:var(--accent);font-weight:bold;">96.69 km</span></div><div class="shoe-usage">競速・壽命進度 14% / 700 km</div><div style="background:#554322;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:13.8%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>李寧飛電 6 Elite</strong><span style="color:var(--accent);font-weight:bold;">63.84 km</span></div><div class="shoe-usage">速度・壽命進度 9% / 700 km</div><div style="background:#554322;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:9.1%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>李寧赤兔 9 Ultra</strong><span style="color:var(--accent);font-weight:bold;">30.73 km</span></div><div class="shoe-usage">日常・壽命進度 4% / 700 km</div><div style="background:#554322;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:4.4%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>adidas Adizero Evo SL 黑</strong><span style="color:var(--accent);font-weight:bold;">16.00 km</span></div><div class="shoe-usage">日常・壽命進度 2% / 700 km</div><div style="background:#554322;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:2.3%;"></div></div></div><div class="shoe-card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;"><strong>UA Velociti Distance</strong><span style="color:var(--accent);font-weight:bold;">0.00 km</span></div><div class="shoe-usage">新鞋待開跑・壽命進度 0% / 700 km</div><div style="background:#554322;height:7px;border-radius:3px;"><div style="background:var(--accent);height:6px;border-radius:3px;width:0.0%;"></div></div></div><div class="shoe-card" style="opacity:.65;"><strong>已退役</strong><div class="shoe-usage">adidas Adizero Evo SL 白 404.54 km（2025/8–2026/9）・UA Velociti Distance 235.61 km（2026/7–11）</div></div></div></div></div>
 
 
         <div id="races" class="panel">
@@ -673,7 +673,7 @@
                 tr.innerHTML = `
                     <td class="td-date"><span class="status-dot ${dotClass}"></span>${d.day}</td>
                     <td><div style="margin-bottom: 8px;">${formatCellText(planName)}</div><div style="color:var(--sub); font-size:0.85rem;">💡 ${formatCellText(d.plan["專項戰術備忘錄"] || d.plan["備忘"])}</div><div class="tag-shoe">👟 ${formatCellText(shoeName)}</div></td>
-                    <td><span style="${d.totalDist > 0 ? 'color:#d96c00; font-weight:bold; font-size: 1.1rem;' : 'color:#b8a888;'}">${d.totalDist > 0 ? d.totalDist.toFixed(1) : "-"}</span></td>
+                    <td><span style="${d.totalDist > 0 ? 'color:#ffb03a; font-weight:bold; font-size: 1.1rem;' : 'color:#a08c66;'}">${d.totalDist > 0 ? d.totalDist.toFixed(1) : "-"}</span></td>
                     <td>${actDataStr}</td>
                 `;
                 tbody.appendChild(tr);
@@ -771,7 +771,7 @@
                     resultHtml = `<div style="margin-top:5px; color:var(--actual); font-weight:bold; font-size:1.1rem;">🏆 實際: ${actual} ${pbBadge}</div>`;
                 }
                 
-                html += `<div class="race-card" style="border-top: 4px solid ${tierColor}; ${glow}"><div class="tier-badge" style="background:${tierColor}; color:#000;">${tier} 級</div><h3 style="margin: 0 0 5px 0; font-size: 1.25rem; color: var(--ink); padding-right: 40px;">${raceName}</h3><div style="color: var(--sub); font-size: 0.9rem; margin-bottom: 10px;"><span style="margin-right:10px;">📅 ${raceDateStr}</span><span>🏃‍♂️ ${category}</span></div>${countdownHtml}<hr style="border: none; border-top: 1px solid var(--border); margin: 15px 0;"><div><div style="color: var(--sub); font-size: 0.95rem;">🎯 目標: <span style="color:var(--text);font-weight:700;">${target}</span></div>${resultHtml}</div>${memo ? `<div style="margin-top:12px; font-size:0.85rem; color:var(--sub); background:#fff7e0; padding:8px; border-radius:6px; border-left: 3px solid #f5b301;">${memo}</div>` : ''}</div>`;
+                html += `<div class="race-card" style="border-top: 4px solid ${tierColor}; ${glow}"><div class="tier-badge" style="background:${tierColor}; color:#000;">${tier} 級</div><h3 style="margin: 0 0 5px 0; font-size: 1.25rem; color: var(--text); padding-right: 40px;">${raceName}</h3><div style="color: var(--sub); font-size: 0.9rem; margin-bottom: 10px;"><span style="margin-right:10px;">📅 ${raceDateStr}</span><span>🏃‍♂️ ${category}</span></div>${countdownHtml}<hr style="border: none; border-top: 1px solid var(--border); margin: 15px 0;"><div><div style="color: var(--sub); font-size: 0.95rem;">🎯 目標: <span style="color:var(--text);font-weight:700;">${target}</span></div>${resultHtml}</div>${memo ? `<div style="margin-top:12px; font-size:0.85rem; color:var(--sub); background:#2e2415; padding:8px; border-radius:6px; border-left: 3px solid #f5b301;">${memo}</div>` : ''}</div>`;
             });
             html += '</div>';
             document.getElementById(id).innerHTML = html;
